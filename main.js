@@ -20,7 +20,10 @@ function Gameboard() {
 
     const isCellEmpty = board[x][y].getValue();
   
-    if (isCellEmpty) return;
+    if (isCellEmpty) {
+      console.log("invalid move");
+      return;
+    }
 
     console.log("Move made");
 
@@ -76,15 +79,17 @@ function gameController() {
 
   const board = Gameboard();
 
-  const player = Players().getActivePlayer();
+  const player = Players();
 
   const play = (x, y) => {
-    console.log(`Makin move: ${player.token}`);
-    board.makeMove(x, y, player.token);
+    board.makeMove(x, y, player.getActivePlayer().token);    
     board.printBoard();
+    player.setActivePlayer();
   }
 
-  const switchPlayer = () => Players().setActivePlayer();
+  const switchPlayer = () => player.setActivePlayer();
+
+  const getPlayer = () => player.getActivePlayer();
 
   return {play, switchPlayer};
 }
