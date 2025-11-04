@@ -75,6 +75,54 @@ function Players() {
   return {setActivePlayer, getActivePlayer};
 }
 
+function isWon(currentBoard) {
+  
+  const board = currentBoard.map((row) => row.map((cell) => cell.getValue()));
+  //check rows
+  for (let i = 0; i < 3; i++) {
+    if (board[i][0] !== 0 &&
+      board[i][0] === board[i][1] &&
+      board[i][1] === board[i][2]) {
+      let winner = board[i][0];
+      return winner;
+    }
+  }
+
+  //check columns
+  for (let i = 0; i < 3; i++) {
+    if (board[0][i] !== 0 &&
+      board[0][i] === board[1][i] &&
+      board[1][i] === board[2][i]) {
+      let winner = board[0][i];
+      return winner;
+    }
+  }
+
+  //check main diagonal
+  if (board [0][0] !== 0 &&
+    board[0][0] === board[1][1] &&
+    board[1][1] === board[2][2]) {
+    let winner = board[0][0];
+    return winner;
+  }
+
+  //check anti diagonal
+  if (board[0][2] !== 0 &&
+    board[0][2] === board[1][1] &&
+    board[1][1] === board [2][0]) {
+    let winner = board[0][2];
+    return winner;
+  }
+
+  return false;
+}
+
+
+
+
+  
+
+
 function gameController() {
 
   const board = Gameboard();
@@ -85,6 +133,9 @@ function gameController() {
     board.makeMove(x, y, player.getActivePlayer().token);    
     board.printBoard();
     player.setActivePlayer();
+    if (isWon(board.getBoard())) {
+      console.log(`Player ${isWon(board.getBoard())} wins`);
+    }
   }
 
   const switchPlayer = () => player.setActivePlayer();
